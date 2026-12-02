@@ -1,0 +1,335 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/poker/poker_table.gd" id="1_controller"]
+[ext_resource type="Theme" path="res://ui/slots/slots_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://ui/poker/poker_stage.gd" id="3_stage"]
+[ext_resource type="Shader" path="res://ui/poker/poker_felt.gdshader" id="4_cloth"]
+[ext_resource type="PackedScene" path="res://ui/poker/poker_seat.tscn" id="5_seat"]
+[ext_resource type="Script" path="res://ui/poker/community_cards.gd" id="6_board"]
+[ext_resource type="Script" path="res://ui/poker/poker_shoe.gd" id="7_shoe"]
+[ext_resource type="Script" path="res://ui/poker/poker_deal.gd" id="8_delivery"]
+[ext_resource type="Script" path="res://ui/poker/poker_pot.gd" id="9_pot"]
+[ext_resource type="Script" path="res://ui/poker/poker_payout.gd" id="10_payout"]
+
+[sub_resource type="ShaderMaterial" id="Cloth"]
+shader = ExtResource("4_cloth")
+
+[sub_resource type="StyleBoxFlat" id="PotFrame"]
+bg_color = Color(0.047, 0.16, 0.133, 0.94)
+border_color = Color(0.68, 0.59, 0.39, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 19
+corner_radius_top_right = 19
+corner_radius_bottom_left = 19
+corner_radius_bottom_right = 19
+corner_detail = 9
+
+[sub_resource type="StyleBoxFlat" id="DecisionBar"]
+bg_color = Color(0.11, 0.125, 0.12, 1)
+border_color = Color(0.65, 0.52, 0.33, 1)
+border_width_top = 2
+border_width_bottom = 1
+
+[node name="PokerTable" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.103, 0.068, 0.084, 1)
+
+[node name="Stage" type="Control" parent="."]
+unique_name_in_owner = true
+offset_right = 1180.0
+offset_bottom = 610.0
+mouse_filter = 2
+script = ExtResource("3_stage")
+
+[node name="Cloth" type="ColorRect" parent="Stage"]
+offset_right = 1180.0
+offset_bottom = 446.0
+material = SubResource("Cloth")
+mouse_filter = 2
+
+[node name="Phase" type="Label" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 22.0
+offset_top = 5.0
+offset_right = 265.0
+offset_bottom = 43.0
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+text = "Texas Hold’em"
+mouse_filter = 2
+
+[node name="Blinds" type="Label" parent="Stage"]
+offset_left = 23.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 69.0
+theme_type_variation = &"Small"
+text = "Ciegas de 1 y 2"
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Results" type="Button" parent="Stage"]
+unique_name_in_owner = true
+visible = false
+offset_left = 921.0
+offset_top = 15.0
+offset_right = 1067.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 17
+mouse_default_cursor_shape = 2
+tooltip_text = "Consultar los botes, los cobros y las manos del reparto"
+text = "Resultados"
+
+[node name="Rules" type="Button" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 1078.0
+offset_top = 15.0
+offset_right = 1158.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 17
+mouse_default_cursor_shape = 2
+tooltip_text = "Consultar las reglas, el orden de las manos y los desempates"
+text = "Reglas"
+
+[node name="Shoe" type="Control" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 570.0
+offset_top = 76.0
+offset_right = 608.0
+offset_bottom = 127.4
+mouse_filter = 2
+script = ExtResource("7_shoe")
+
+[node name="Board" type="Control" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 377.0
+offset_top = 144.0
+offset_right = 803.0
+offset_bottom = 247.0
+mouse_filter = 2
+script = ExtResource("6_board")
+accessibility_name = "Cartas comunitarias"
+
+[node name="Pot" type="Label" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 366.0
+offset_top = 254.0
+offset_right = 814.0
+offset_bottom = 304.0
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("PotFrame")
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Bote · 0"
+mouse_filter = 2
+script = ExtResource("9_pot")
+
+[node name="Added" type="Label" parent="Stage/Pot"]
+visible = false
+offset_left = 301.0
+offset_top = 7.0
+offset_right = 427.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Seat0" parent="Stage" instance=ExtResource("5_seat")]
+unique_name_in_owner = true
+offset_left = 453.0
+offset_top = 312.0
+offset_right = 727.0
+offset_bottom = 436.0
+
+[node name="Seat1" parent="Stage" instance=ExtResource("5_seat")]
+unique_name_in_owner = true
+offset_left = 31.0
+offset_top = 167.0
+offset_right = 305.0
+offset_bottom = 291.0
+seat_index = 1
+
+[node name="Seat2" parent="Stage" instance=ExtResource("5_seat")]
+unique_name_in_owner = true
+offset_left = 284.0
+offset_top = 12.0
+offset_right = 558.0
+offset_bottom = 136.0
+seat_index = 2
+
+[node name="Seat3" parent="Stage" instance=ExtResource("5_seat")]
+unique_name_in_owner = true
+offset_left = 622.0
+offset_top = 12.0
+offset_right = 896.0
+offset_bottom = 136.0
+seat_index = 3
+
+[node name="Seat4" parent="Stage" instance=ExtResource("5_seat")]
+unique_name_in_owner = true
+offset_left = 875.0
+offset_top = 167.0
+offset_right = 1149.0
+offset_bottom = 291.0
+seat_index = 4
+
+[node name="Rail" type="Panel" parent="Stage"]
+offset_top = 446.0
+offset_right = 1180.0
+offset_bottom = 607.0
+theme_override_styles/panel = SubResource("DecisionBar")
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 27.0
+offset_top = 457.0
+offset_right = 552.0
+offset_bottom = 502.0
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+text = "Mesa abierta"
+mouse_filter = 2
+
+[node name="Event" type="Label" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 502.0
+offset_right = 551.0
+offset_bottom = 590.0
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="PlayControls" type="Control" parent="Stage"]
+unique_name_in_owner = true
+visible = false
+offset_left = 575.0
+offset_top = 458.0
+offset_right = 1154.0
+offset_bottom = 596.0
+mouse_filter = 2
+
+[node name="Fold" type="Button" parent="Stage/PlayControls"]
+unique_name_in_owner = true
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 169.0
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+text = "Retirarme"
+tooltip_text = "Abandonas esta mano. Las fichas que aportaste quedan en el bote."
+
+[node name="CheckCall" type="Button" parent="Stage/PlayControls"]
+unique_name_in_owner = true
+offset_left = 183.0
+offset_top = 5.0
+offset_right = 387.0
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SpinButton"
+theme_override_font_sizes/font_size = 20
+text = "Pasar"
+tooltip_text = "Pasa si la apuesta está igualada o paga el importe pendiente para seguir."
+
+[node name="AllIn" type="Button" parent="Stage/PlayControls"]
+unique_name_in_owner = true
+offset_left = 401.0
+offset_top = 5.0
+offset_right = 579.0
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+text = "Ir con todo"
+tooltip_text = "Apuesta todas las fichas que te quedan en esta mano."
+
+[node name="RaiseCaption" type="Label" parent="Stage/PlayControls"]
+offset_left = 2.0
+offset_top = 76.0
+offset_right = 198.0
+offset_bottom = 128.0
+theme_type_variation = &"Small"
+theme_override_font_sizes/font_size = 17
+text = "Total de tu apuesta"
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="RaiseTo" type="SpinBox" parent="Stage/PlayControls"]
+unique_name_in_owner = true
+offset_left = 198.0
+offset_top = 76.0
+offset_right = 384.0
+offset_bottom = 128.0
+min_value = 2.0
+max_value = 100.0
+value = 4.0
+step = 1.0
+rounded = true
+select_all_on_focus = true
+mouse_default_cursor_shape = 2
+accessibility_name = "Importe total de tu apuesta en esta ronda"
+tooltip_text = "Total que quieres tener apostado en esta ronda, incluidas las fichas que ya pusiste en ella."
+
+[node name="Raise" type="Button" parent="Stage/PlayControls"]
+unique_name_in_owner = true
+offset_left = 401.0
+offset_top = 76.0
+offset_right = 579.0
+offset_bottom = 128.0
+mouse_default_cursor_shape = 2
+text = "Subir"
+tooltip_text = "Aumentar la apuesta hasta el total indicado."
+
+[node name="NextHand" type="Button" parent="Stage"]
+unique_name_in_owner = true
+offset_left = 783.0
+offset_top = 498.0
+offset_right = 1153.0
+offset_bottom = 560.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SpinButton"
+theme_override_font_sizes/font_size = 25
+text = "Repartir"
+tooltip_text = "Repartir dos cartas por asiento y colocar las ciegas."
+
+[node name="Delivery" type="Control" parent="Stage"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+script = ExtResource("8_delivery")
+
+[node name="Payout" type="Control" parent="Stage"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("10_payout")
+
+[node name="StepTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

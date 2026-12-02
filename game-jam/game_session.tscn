@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game_session.gd" id="session"]
+[ext_resource type="PackedScene" path="res://ui/main_menu.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://ui/destination_select.tscn" id="destinations"]
+[ext_resource type="PackedScene" path="res://ui/casino/casino.tscn" id="casino"]
+[ext_resource type="Script" path="res://game/player_wallet.gd" id="wallet"]
+
+[node name="GameSession" type="Node"]
+script = ExtResource("session")
+
+[node name="MainMenu" parent="." instance=ExtResource("menu")]
+
+[node name="PlayerWallet" type="Node" parent="."]
+script = ExtResource("wallet")
+
+[node name="Destinations" parent="." instance=ExtResource("destinations")]
+visible = false
+
+[node name="Casino" parent="." node_paths=PackedStringArray("wallet") instance=ExtResource("casino")]
+visible = false
+wallet = NodePath("../PlayerWallet")
+
+[connection signal="new_game_requested" from="MainMenu" to="." method="_start_new_game"]
+[connection signal="continue_requested" from="MainMenu" to="." method="_resume_game"]
+[connection signal="destinations_requested" from="MainMenu" to="." method="_show_destinations"]
+[connection signal="cafe_requested" from="Destinations" to="." method="_enter_cafe"]
+[connection signal="casino_requested" from="Destinations" to="." method="_enter_casino"]
+[connection signal="back_requested" from="Destinations" to="." method="_back_to_menu"]
+[connection signal="exit_requested" from="Casino" to="." method="_show_destinations"]

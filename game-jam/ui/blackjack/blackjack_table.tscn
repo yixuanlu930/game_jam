@@ -1,0 +1,353 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/blackjack/blackjack_table.gd" id="table"]
+[ext_resource type="Script" path="res://ui/blackjack/round_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://ui/blackjack/felt.gd" id="felt"]
+[ext_resource type="Script" path="res://ui/blackjack/card_fan.gd" id="fan"]
+[ext_resource type="Script" path="res://ui/blackjack/card_face.gd" id="card"]
+[ext_resource type="Theme" path="res://ui/blackjack/table_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://art/waiter.png" id="dealer_art"]
+
+[sub_resource type="AtlasTexture" id="DealerBust"]
+atlas = ExtResource("dealer_art")
+region = Rect2(210, 0, 640, 640)
+filter_clip = true
+
+[sub_resource type="Shader" id="MedallionCrop"]
+code = "shader_type canvas_item;
+varying vec2 point;
+void vertex() { point = VERTEX; }
+void fragment() { COLOR.a *= 1.0 - smoothstep(45.6, 46.5, length(point - vec2(47.0))); }"
+
+[sub_resource type="ShaderMaterial" id="PortraitMask"]
+shader = SubResource("MedallionCrop")
+
+[sub_resource type="StyleBoxFlat" id="SpeechBubble"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.98, 0.935, 0.795, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.87, 0.71, 0.46, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0.03, 0.045, 0.035, 0.4)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="DealerPlate"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.077, 0.157, 0.142, 1)
+border_color = Color(0.81, 0.64, 0.38, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="BlackjackTable" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("table")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.068, 0.047, 0.06, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -8.0
+theme_override_constants/separation = 0
+
+[node name="Stage" type="Control" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("stage")
+
+[node name="Felt" type="Control" parent="Layout/Stage"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("felt")
+
+[node name="Board" type="Control" parent="Layout/Stage"]
+layout_mode = 0
+offset_right = 1180.0
+offset_bottom = 520.0
+mouse_filter = 2
+
+[node name="Seats" type="Control" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DealerPortrait" type="TextureRect" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+material = SubResource("PortraitMask")
+offset_left = 543.0
+offset_top = 213.0
+offset_right = 637.0
+offset_bottom = 307.0
+mouse_filter = 2
+texture = SubResource("DealerBust")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DealerName" type="Label" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+offset_left = 546.0
+offset_top = 288.0
+offset_right = 634.0
+offset_bottom = 312.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.90, 0.70, 1)
+theme_override_styles/normal = SubResource("DealerPlate")
+text = "Crupier"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeechTail" type="Polygon2D" parent="Layout/Stage/Board"]
+color = Color(0.98, 0.935, 0.795, 1)
+polygon = PackedVector2Array(579, 193, 599, 193, 587, 211)
+
+[node name="DealerSpeech" type="Label" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+offset_left = 444.0
+offset_top = 140.0
+offset_right = 736.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.135, 0.113, 0.095, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_constants/line_spacing = 0
+theme_override_styles/normal = SubResource("SpeechBubble")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Shoe" type="Control" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+offset_left = 469.0
+offset_top = 231.0
+offset_right = 517.0
+offset_bottom = 293.0
+rotation = -0.12
+pivot_offset = Vector2(24, 31)
+mouse_filter = 2
+accessibility_name = "Mazo del crupier"
+
+[node name="BottomCard" type="Control" parent="Layout/Stage/Board/Shoe"]
+offset_left = 6.0
+offset_top = 0.0
+offset_right = 47.0
+offset_bottom = 55.0
+mouse_filter = 2
+script = ExtResource("card")
+
+[node name="MiddleCard" type="Control" parent="Layout/Stage/Board/Shoe"]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 44.0
+offset_bottom = 58.0
+mouse_filter = 2
+script = ExtResource("card")
+
+[node name="TopCard" type="Control" parent="Layout/Stage/Board/Shoe"]
+offset_left = 0.0
+offset_top = 6.0
+offset_right = 41.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("card")
+
+[node name="DealerFan" type="Control" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+offset_left = 480.0
+offset_top = 311.0
+offset_right = 700.0
+offset_bottom = 374.0
+mouse_filter = 2
+script = ExtResource("fan")
+
+[node name="DealerScore" type="Label" parent="Layout/Stage/Board"]
+unique_name_in_owner = true
+offset_left = 480.0
+offset_top = 372.0
+offset_right = 700.0
+offset_bottom = 392.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1.0, 0.90, 0.69, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="DealerPointer" type="Polygon2D" parent="Layout/Stage/Board"]
+visible = false
+position = Vector2(590, 260)
+polygon = PackedVector2Array(53, -5, 62, 0, 53, 5)
+color = Color(1, 0.82, 0.47, 1)
+
+[node name="Actions" type="PanelContainer" parent="Layout"]
+custom_minimum_size = Vector2(0, 115)
+layout_mode = 2
+theme_type_variation = &"ActionPanel"
+
+[node name="Bar" type="HBoxContainer" parent="Layout/Actions"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Notice" type="VBoxContainer" parent="Layout/Actions/Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Status" type="Label" parent="Layout/Actions/Bar/Notice"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 25
+text = "Apuesta inicial"
+
+[node name="Event" type="Label" parent="Layout/Actions/Bar/Notice"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+autowrap_mode = 3
+text = "Elige una apuesta par de 2 monedas o más."
+
+[node name="BetControls" type="HBoxContainer" parent="Layout/Actions/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="BetLabel" type="Label" parent="Layout/Actions/Bar/BetControls"]
+layout_mode = 2
+text = "Apuesta"
+
+[node name="Wager" type="SpinBox" parent="Layout/Actions/Bar/BetControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+min_value = 2.0
+max_value = 100.0
+step = 2.0
+value = 10.0
+rounded = true
+alignment = 1
+accessibility_name = "Apuesta inicial en monedas"
+
+[node name="Deal" type="Button" parent="Layout/Actions/Bar/BetControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(142, 48)
+layout_mode = 2
+theme_type_variation = &"Primary"
+mouse_default_cursor_shape = 2
+text = "Repartir"
+
+[node name="PlayControls" type="HBoxContainer" parent="Layout/Actions/Bar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Hit" type="Button" parent="Layout/Actions/Bar/PlayControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Pedir"
+tooltip_text = "Recibe otra carta en esta mano."
+
+[node name="Stand" type="Button" parent="Layout/Actions/Bar/PlayControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Plantarse"
+tooltip_text = "Termina tu turno con el total actual."
+
+[node name="Double" type="Button" parent="Layout/Actions/Bar/PlayControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Doblar"
+tooltip_text = "Iguala tu apuesta y recibe una última carta."
+
+[node name="Split" type="Button" parent="Layout/Actions/Bar/PlayControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Separar"
+tooltip_text = "Iguala la apuesta y divide el par en dos manos."
+
+[node name="Surrender" type="Button" parent="Layout/Actions/Bar/PlayControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Rendirse"
+tooltip_text = "Recupera la mitad de la apuesta inicial."
+
+[node name="InsuranceControls" type="HBoxContainer" parent="Layout/Actions/Bar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="DeclineInsurance" type="Button" parent="Layout/Actions/Bar/InsuranceControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Sin seguro"
+
+[node name="Insurance" type="Button" parent="Layout/Actions/Bar/InsuranceControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Seguro"
+tooltip_text = "Cuesta la mitad de tu apuesta y paga 2 a 1 si el crupier tiene blackjack."
+
+[node name="NextRound" type="Button" parent="Layout/Actions/Bar"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Primary"
+mouse_default_cursor_shape = 2
+text = "Nueva ronda"
+
+[node name="StepTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+wait_time = 0.65

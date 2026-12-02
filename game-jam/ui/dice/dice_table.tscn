@@ -1,0 +1,449 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/dice/dice_table.gd" id="1_controller"]
+[ext_resource type="Script" path="res://ui/dice/dice_furniture.gd" id="2_furniture"]
+[ext_resource type="Theme" path="res://ui/slots/slots_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://ui/dice/dice_tray.gd" id="4_tray"]
+[ext_resource type="AudioStream" path="res://audio/dice_tap.wav" id="5_tap"]
+[ext_resource type="AudioStream" path="res://audio/slots_chime.wav" id="6_win"]
+
+[sub_resource type="ButtonGroup" id="LineChoices"]
+resource_local_to_scene = true
+
+[node name="DiceTable" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_controller")
+
+[node name="Furniture" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_furniture")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1180.0
+offset_bottom = 610.0
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = 27.0
+offset_right = 590.0
+offset_bottom = 81.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 32
+text = "Primera tirada"
+vertical_alignment = 1
+
+[node name="PointCaption" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 594.0
+offset_top = 31.0
+offset_right = 664.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+theme_override_font_sizes/font_size = 17
+text = "Punto"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Point" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 678.0
+offset_top = 32.0
+offset_right = 724.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 24
+text = "—"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tray" type="Control" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 35.0
+offset_top = 86.0
+offset_right = 735.0
+offset_bottom = 364.0
+mouse_filter = 2
+script = ExtResource("4_tray")
+
+[node name="Guide" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 47.0
+offset_top = 369.0
+offset_right = 727.0
+offset_bottom = 442.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "Elige una apuesta de línea y lanza los dados."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LastRollCaption" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 463.0
+offset_right = 284.0
+offset_bottom = 493.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+theme_override_font_sizes/font_size = 17
+text = "Última tirada"
+vertical_alignment = 1
+
+[node name="LastRoll" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 55.0
+offset_top = 495.0
+offset_right = 286.0
+offset_bottom = 553.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 34
+text = "—"
+vertical_alignment = 1
+
+[node name="ReceiptCaption" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 463.0
+offset_right = 719.0
+offset_bottom = 493.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+theme_override_font_sizes/font_size = 17
+text = "Apuestas y cobros"
+vertical_alignment = 1
+
+[node name="Receipt" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 323.0
+offset_top = 494.0
+offset_right = 721.0
+offset_bottom = 556.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "—"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LineCaption" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 794.0
+offset_top = 32.0
+offset_right = 1031.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 26
+text = "Apuesta de línea"
+vertical_alignment = 1
+
+[node name="Rules" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1043.0
+offset_top = 37.0
+offset_right = 1130.0
+offset_bottom = 73.0
+tooltip_text = "Ver las reglas de los dados"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Reglas"
+
+[node name="Pass" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 794.0
+offset_top = 85.0
+offset_right = 957.0
+offset_bottom = 133.0
+tooltip_text = "En la primera tirada, ganas con 7 u 11. Con punto, ganas si se repite antes de un 7."
+mouse_default_cursor_shape = 2
+theme_type_variation = &"GuideTab"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("LineChoices")
+text = "Pase"
+
+[node name="DontPass" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 968.0
+offset_top = 85.0
+offset_right = 1130.0
+offset_bottom = 133.0
+tooltip_text = "En la primera tirada, ganas con 2 o 3 y empatas con 12. Con punto, ganas si sale 7 antes de repetirlo."
+mouse_default_cursor_shape = 2
+theme_type_variation = &"GuideTab"
+toggle_mode = true
+button_group = SubResource("LineChoices")
+text = "No pase"
+
+[node name="LineDown" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 794.0
+offset_top = 144.0
+offset_right = 846.0
+offset_bottom = 193.0
+tooltip_text = "Reducir la apuesta de línea"
+accessibility_name = "Reducir la apuesta de línea"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "−"
+
+[node name="LineValue" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 860.0
+offset_top = 144.0
+offset_right = 1064.0
+offset_bottom = 193.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 23
+text = "5 monedas"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineUp" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1078.0
+offset_top = 144.0
+offset_right = 1130.0
+offset_bottom = 193.0
+tooltip_text = "Aumentar la apuesta de línea"
+accessibility_name = "Aumentar la apuesta de línea"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 23
+text = "+"
+
+[node name="FieldCaption" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 794.0
+offset_top = 220.0
+offset_right = 916.0
+offset_bottom = 266.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 26
+text = "Campo"
+vertical_alignment = 1
+
+[node name="FieldTiming" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 928.0
+offset_top = 221.0
+offset_right = 1131.0
+offset_bottom = 266.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+theme_override_font_sizes/font_size = 16
+text = "Opcional · por tirada"
+vertical_alignment = 1
+horizontal_alignment = 2
+
+[node name="FieldDown" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 794.0
+offset_top = 277.0
+offset_right = 846.0
+offset_bottom = 326.0
+tooltip_text = "Reducir la apuesta de Campo"
+accessibility_name = "Reducir la apuesta de Campo"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "−"
+
+[node name="FieldValue" type="Label" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 860.0
+offset_top = 277.0
+offset_right = 1064.0
+offset_bottom = 326.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 23
+text = "0 monedas"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FieldUp" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1078.0
+offset_top = 277.0
+offset_right = 1130.0
+offset_bottom = 326.0
+tooltip_text = "Aumentar la apuesta de Campo"
+accessibility_name = "Aumentar la apuesta de Campo"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 23
+text = "+"
+
+[node name="Field2" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 348.0
+offset_right = 846.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field3" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 849.0
+offset_top = 348.0
+offset_right = 891.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field4" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 895.0
+offset_top = 348.0
+offset_right = 937.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field9" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 941.0
+offset_top = 348.0
+offset_right = 983.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field10" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 987.0
+offset_top = 348.0
+offset_right = 1029.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field11" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 348.0
+offset_right = 1075.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field12" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 1078.0
+offset_top = 348.0
+offset_right = 1120.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 21
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FieldOdds" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 797.0
+offset_top = 395.0
+offset_right = 1129.0
+offset_bottom = 481.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+theme_override_font_sizes/font_size = 17
+text = "2 y 12 pagan 2 a 1. Los otros números marcados pagan 1 a 1. Con 5, 6, 7 u 8 pierdes."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Roll" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 794.0
+offset_top = 508.0
+offset_right = 1130.0
+offset_bottom = 568.0
+tooltip_text = "Lanzar los dos dados"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SpinButton"
+theme_override_font_sizes/font_size = 26
+text = "Lanzar dados"
+
+[node name="RulesDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Cómo jugar a los dados"
+initial_position = 1
+transient = true
+exclusive = true
+size = Vector2i(524, 340)
+min_size = Vector2i(500, 0)
+dialog_autowrap = true
+ok_button_text = "Volver a la mesa"
+
+[node name="DiceSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_tap")
+volume_db = -6.0
+max_polyphony = 3
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_win")
+volume_db = -14.0
+

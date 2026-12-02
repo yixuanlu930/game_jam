@@ -1,12 +1,18 @@
 extends Control
 
+const Wallet = preload("res://game/player_wallet.gd")
+
 @onready var director: DateDirector = %Director
+var wallet: Wallet
 var shift_pressed_alone := false
 
 
 func _ready() -> void:
-	%PlayerWallet.balance_changed.connect(_on_balance_changed)
-	director.night_started.connect(%PlayerWallet.reset)
+	if wallet == null:
+		wallet = %PlayerWallet
+		director.night_started.connect(wallet.reset)
+	wallet.balance_changed.connect(_on_balance_changed)
+	%Header.set_coins(wallet.balance)
 	%Stage.shift_requested.connect(director.player_shift)
 	%Stage.waiter_requested.connect(director.call_waiter)
 	%Service.drink_selected.connect(_on_drink_selected)
@@ -25,7 +31,7 @@ func _on_balance_changed(balance: int) -> void:
 
 
 func _on_drink_selected(index: int) -> void:
-	director.order_drink(index, %PlayerWallet)
+	director.order_drink(index, wallet)
 
 
 func _on_date_changed() -> void:
@@ -49,7 +55,7 @@ func _present() -> void:
 	%Service.visible = at_table
 	if at_table:
 		shift_pressed_alone = false
-		%Service.present(director, %PlayerWallet.balance)
+		%Service.present(director, wallet.balance)
 	else:
 		%Dialogue.present(director)
 		if leaving_table and director.phase == &"question":

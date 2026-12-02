@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/poker/poker_guide.gd" id="1"]
+[ext_resource type="Script" path="res://ui/blackjack/card_fan.gd" id="2"]
+[ext_resource type="Theme" path="res://ui/blackjack/table_theme.tres" id="3"]
+
+[node name="PokerGuide" type="AcceptDialog"]
+title = "Guía de Texas Hold’em"
+size = Vector2i(690, 520)
+min_size = Vector2i(550, 490)
+exclusive = true
+dialog_hide_on_ok = true
+ok_button_text = "Volver a la mesa"
+theme = ExtResource("3")
+script = ExtResource("1")
+
+[node name="GuideArea" type="Control" parent="."]
+
+[node name="Pages" type="TabContainer" parent="GuideArea"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Manos y cartas" type="MarginContainer" parent="GuideArea/Pages"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="VBoxContainer" parent="GuideArea/Pages/Manos y cartas"]
+theme_override_constants/separation = 8
+
+[node name="Ranks" type="Label" parent="GuideArea/Pages/Manos y cartas/Layout"]
+autowrap_mode = 3
+text = "Cartas de mayor a menor\nAs (A), rey (K), dama (Q), jota (J), 10, 9, 8, 7, 6, 5, 4, 3 y 2"
+
+[node name="Select" type="Label" parent="GuideArea/Pages/Manos y cartas/Layout"]
+theme_type_variation = &"Caption"
+text = "Elige una mano. La más fuerte encabeza la lista."
+
+[node name="Compare" type="HBoxContainer" parent="GuideArea/Pages/Manos y cartas/Layout"]
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Hands" type="ItemList" parent="GuideArea/Pages/Manos y cartas/Layout/Compare"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(167, 0)
+accessibility_name = "Combinaciones de mayor a menor"
+allow_reselect = true
+
+[node name="Example" type="VBoxContainer" parent="GuideArea/Pages/Manos y cartas/Layout/Compare"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="HandName" type="Label" parent="GuideArea/Pages/Manos y cartas/Layout/Compare/Example"]
+unique_name_in_owner = true
+theme_type_variation = &"Score"
+
+[node name="Fan" type="Control" parent="GuideArea/Pages/Manos y cartas/Layout/Compare/Example"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 98)
+script = ExtResource("2")
+
+[node name="DescriptionScroll" type="ScrollContainer" parent="GuideArea/Pages/Manos y cartas/Layout/Compare/Example"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Explanation" type="Label" parent="GuideArea/Pages/Manos y cartas/Layout/Compare/Example/DescriptionScroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="Tie" type="Label" parent="GuideArea/Pages/Manos y cartas/Layout"]
+theme_type_variation = &"Caption"
+autowrap_mode = 3
+text = "Los cuatro palos valen lo mismo. Si las cinco mejores cartas empatan en valor, se reparte el bote."
+
+[node name="Cómo jugar" type="MarginContainer" parent="GuideArea/Pages"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RulesText" type="RichTextLabel" parent="GuideArea/Pages/Cómo jugar"]
+bbcode_enabled = true
+selection_enabled = true
+text = "[b]El objetivo[/b]
+Ganas el bote si los demás se retiran o si enseñas la mejor mano de cinco cartas. Puedes usar dos, una o ninguna de tus cartas privadas.
+
+[b]El reparto[/b]
+Cada jugador recibe dos cartas. Se sortea quién recibe el primer botón de reparto y luego rota un asiento por mano. Los dos asientos siguientes ponen las ciegas de 1 y 2 monedas. Hay una ronda de apuestas inicial y otra tras cada reparto de comunitarias. Se descubren tres en el flop, una en el turn y una en el river.
+
+[b]Tu turno[/b]
+Pasa si nadie te exige más fichas. Iguala para cubrir la apuesta, sube indicando tu total para esa ronda o retírate para abandonar la mano. «Todo» apuesta tus fichas disponibles. Si estás sin fichas tras apostar, sigues optando a la parte del bote que has cubierto.
+
+[b]El farol[/b]
+Puedes apostar o subir con cartas débiles para que los demás se retiren. Tus rivales también lo hacen. Si uno subió antes del flop y vuelve a apostar después, podría estar intentando que abandones la mano.
+
+[b]El desenlace[/b]
+Si varias personas llegan al final, se comparan sus cinco mejores cartas. Las fichas de cada bote viajan a los asientos ganadores. En caso de empate verás cuánto recibe cada uno. Al terminar puedes ver el desglose, empezar otra mano o volver a la sala."

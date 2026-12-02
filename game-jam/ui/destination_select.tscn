@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/destination_select.gd" id="script"]
+[ext_resource type="Texture2D" path="res://art/destination_crossroads.png" id="crossroads"]
+[ext_resource type="Script" path="res://ui/casino/station_button.gd" id="hotspot"]
+[ext_resource type="Theme" path="res://ui/night_theme.tres" id="theme"]
+[ext_resource type="Font" path="res://ui/mono.tres" id="mono"]
+[ext_resource type="Script" path="res://ui/pixel_icon.gd" id="coin"]
+
+[sub_resource type="SystemFont" id="HeadingFont"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "serif")
+font_weight = 700
+
+[node name="DestinationSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.05, 0.075, 1)
+
+[node name="Street" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Artwork" type="TextureRect" parent="Street"]
+unique_name_in_owner = true
+mouse_filter = 2
+texture = ExtResource("crossroads")
+expand_mode = 1
+
+[node name="Cafe" type="BaseButton" parent="Street/Artwork"]
+unique_name_in_owner = true
+focus_neighbor_top = NodePath("%Back")
+focus_neighbor_right = NodePath("%Casino")
+focus_next = NodePath("%Casino")
+focus_previous = NodePath("%Back")
+script = ExtResource("hotspot")
+display_name = "Cafetería"
+show_plaque = false
+outline = PackedVector2Array(60, 273, 74, 260, 128, 227, 160, 225, 205, 240, 238, 252, 259, 239, 292, 231, 323, 231, 362, 240, 382, 252, 393, 268, 398, 285, 427, 287, 468, 294, 509, 330, 525, 348, 525, 359, 516, 367, 505, 359, 496, 365, 480, 358, 478, 451, 481, 464, 478, 503, 516, 502, 561, 503, 554, 519, 548, 535, 555, 556, 583, 580, 625, 609, 699, 662, 755, 705, 800, 746, 813, 768, 734, 777, 667, 788, 579, 809, 490, 832, 401, 860, 307, 897, 212, 940, 0, 940, 0, 929, 61, 886, 128, 839, 186, 784, 227, 740, 256, 692, 269, 650, 269, 618, 275, 590, 286, 569, 307, 540, 278, 538, 276, 470, 252, 468, 243, 460, 74, 464, 70, 339, 60, 330)
+
+[node name="Casino" type="BaseButton" parent="Street/Artwork"]
+unique_name_in_owner = true
+focus_neighbor_top = NodePath("%Back")
+focus_neighbor_left = NodePath("%Cafe")
+focus_next = NodePath("%Back")
+focus_previous = NodePath("%Cafe")
+script = ExtResource("hotspot")
+display_name = "Casino"
+show_plaque = false
+outline = PackedVector2Array(1277, 228, 1306, 211, 1329, 202, 1330, 183, 1372, 169, 1381, 157, 1388, 132, 1431, 79, 1454, 42, 1477, 65, 1496, 100, 1519, 145, 1544, 144, 1554, 159, 1595, 161, 1620, 173, 1633, 193, 1640, 230, 1634, 249, 1599, 265, 1599, 497, 1614, 508, 1595, 525, 1556, 540, 1521, 560, 1495, 589, 1479, 624, 1463, 660, 1464, 695, 1479, 733, 1498, 772, 1531, 801, 1567, 833, 1615, 870, 1671, 908, 1671, 940, 1431, 940, 1370, 909, 1294, 874, 1217, 845, 1127, 816, 1044, 796, 952, 780, 855, 769, 871, 745, 903, 713, 949, 669, 1006, 627, 1061, 589, 1114, 561, 1143, 544, 1153, 529, 1150, 512, 1141, 494, 1240, 493, 1239, 345, 1256, 332, 1272, 326, 1277, 282, 1268, 269, 1269, 247)
+
+[node name="Header" type="ColorRect" parent="."]
+anchor_right = 1.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.089, 0.055, 0.075, 1)
+
+[node name="Rule" type="ColorRect" parent="Header"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+mouse_filter = 2
+color = Color(0.64, 0.48, 0.32, 1)
+
+[node name="Question" type="Label" parent="Header"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_fonts/font = SubResource("HeadingFont")
+theme_override_font_sizes/font_size = 35
+theme_override_colors/font_color = Color(1, 0.932, 0.821, 1)
+text = "¿Adónde quieres ir?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="Header"]
+unique_name_in_owner = true
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -21.0
+offset_right = 154.0
+offset_bottom = 21.0
+focus_neighbor_bottom = NodePath("%Cafe")
+focus_next = NodePath("%Cafe")
+focus_previous = NodePath("%Casino")
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+text = "‹   Volver"
+flat = true
+
+[node name="Wallet" type="HBoxContainer" parent="Header"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -226.0
+offset_top = -19.0
+offset_right = -32.0
+offset_bottom = 19.0
+theme_override_constants/separation = 8
+mouse_filter = 2
+alignment = 2
+
+[node name="Coin" type="Control" parent="Header/Wallet"]
+custom_minimum_size = Vector2(22, 22)
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("coin")
+icon = 3
+tint = Color(1, 0.789, 0.369, 1)
+
+[node name="Balance" type="Label" parent="Header/Wallet"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("mono")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.837, 0.494, 1)
+text = "100 monedas"

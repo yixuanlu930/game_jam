@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/casino/casino.gd" id="casino"]
+[ext_resource type="Script" path="res://ui/casino/station_button.gd" id="station"]
+[ext_resource type="Texture2D" path="res://art/casino/room.png" id="room"]
+[ext_resource type="Theme" path="res://ui/night_theme.tres" id="theme"]
+[ext_resource type="Font" path="res://ui/mono.tres" id="mono"]
+[ext_resource type="Script" path="res://ui/pixel_icon.gd" id="icon"]
+
+[sub_resource type="SystemFont" id="HeadingFont"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="BackNormal"]
+content_margin_left = 17.0
+content_margin_top = 8.0
+content_margin_right = 17.0
+content_margin_bottom = 9.0
+bg_color = Color(0.154, 0.102, 0.129, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.40, 0.31, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="BackHover"]
+content_margin_left = 17.0
+content_margin_top = 8.0
+content_margin_right = 17.0
+content_margin_bottom = 9.0
+bg_color = Color(0.24, 0.155, 0.175, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.83, 0.69, 0.48, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="Casino" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("casino")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.068, 0.043, 0.060, 1)
+
+[node name="RoomView" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+clip_contents = true
+
+[node name="RoomArtwork" type="TextureRect" parent="RoomView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+texture = ExtResource("room")
+expand_mode = 1
+
+[node name="Blackjack" type="BaseButton" parent="RoomView/RoomArtwork"]
+unique_name_in_owner = true
+script = ExtResource("station")
+display_name = "Blackjack"
+atlas_cell = Vector2i(0, 0)
+outline = PackedVector2Array(193,375, 208,366, 211,355, 205,342, 207,319, 225,307, 257,303, 258,297, 291,294, 331,300, 335,280, 341,274, 378,272, 388,278, 388,304, 446,302, 457,294, 477,287, 502,289, 503,303, 529,305, 537,309, 538,331, 534,345, 526,360, 521,368, 532,366, 535,373, 528,416, 527,453, 522,460, 517,454, 520,432, 499,440, 498,471, 493,475, 489,443, 460,440, 453,451, 449,490, 445,492, 444,461, 407,465, 406,492, 400,493, 396,464, 384,461, 376,468, 366,468, 354,465, 342,464, 341,490, 336,491, 334,463, 301,460, 298,490, 293,490, 289,459, 286,440, 276,443, 276,467, 271,470, 269,445, 236,449, 233,478, 228,478, 228,450, 208,438, 205,465, 200,466, 201,429)
+plaque_position = Vector2(363, 446)
+
+[node name="Poker" type="BaseButton" parent="RoomView/RoomArtwork"]
+unique_name_in_owner = true
+script = ExtResource("station")
+display_name = "Póker"
+atlas_cell = Vector2i(1, 0)
+outline = PackedVector2Array(653,341, 657,326, 668,318, 678,322, 688,354, 698,321, 709,315, 704,291, 707,282, 744,272, 752,276, 756,295, 772,289, 800,287, 802,272, 808,264, 844,263, 853,268, 857,287, 909,288, 918,276, 924,272, 959,278, 968,285, 964,311, 977,319, 985,349, 995,325, 1004,318, 1014,321, 1025,338, 1021,364, 1012,409, 1009,444, 1003,448, 1002,409, 965,414, 956,450, 950,463, 949,493, 943,497, 942,465, 910,474, 908,503, 901,505, 898,474, 880,464, 877,452, 869,457, 868,478, 802,478, 799,462, 788,469, 778,471, 778,501, 772,504, 770,471, 736,464, 731,492, 725,497, 724,464, 715,446, 714,414, 679,408, 676,446, 669,449, 669,400)
+plaque_position = Vector2(837, 446)
+
+[node name="Slots" type="BaseButton" parent="RoomView/RoomArtwork"]
+unique_name_in_owner = true
+script = ExtResource("station")
+display_name = "Tragaperras"
+atlas_cell = Vector2i(1, 1)
+outline = PackedVector2Array(1161,403, 1171,402, 1171,327, 1175,314, 1174,242, 1177,225, 1186,208, 1197,197, 1214,187, 1225,183, 1238,187, 1251,194, 1265,208, 1274,224, 1278,241, 1278,307, 1287,311, 1292,264, 1286,258, 1288,251, 1294,248, 1299,251, 1301,258, 1304,259, 1304,250, 1307,226, 1316,211, 1327,198, 1344,190, 1356,185, 1371,188, 1388,196, 1400,209, 1409,224, 1414,241, 1416,307, 1421,312, 1427,265, 1422,261, 1422,254, 1427,249, 1434,249, 1439,254, 1439,260, 1433,265, 1427,324, 1422,337, 1426,414, 1434,419, 1436,463, 1168,464)
+plaque_position = Vector2(1299, 441)
+
+[node name="Roulette" type="BaseButton" parent="RoomView/RoomArtwork"]
+unique_name_in_owner = true
+script = ExtResource("station")
+display_name = "Ruleta"
+atlas_cell = Vector2i(0, 1)
+outline = PackedVector2Array(65,694, 131,574, 140,557, 171,544, 198,540, 220,542, 250,539, 290,540, 323,545, 396,545, 407,540, 417,544, 429,538, 440,540, 451,539, 462,543, 471,541, 492,541, 501,550, 735,550, 760,556, 780,565, 787,575, 800,697, 798,713, 770,732, 765,778, 765,823, 714,826, 693,826, 690,849, 683,853, 683,829, 629,831, 625,853, 617,855, 618,825, 555,825, 549,854, 543,855, 542,829, 492,828, 489,857, 482,860, 479,828, 414,826, 406,853, 399,857, 397,830, 347,829, 343,852, 337,856, 333,828, 278,828, 272,850, 266,853, 265,829, 214,828, 207,848, 202,850, 203,825, 129,823, 123,785, 115,735, 95,730, 67,713)
+plaque_position = Vector2(439, 780)
+
+[node name="Dice" type="BaseButton" parent="RoomView/RoomArtwork"]
+unique_name_in_owner = true
+script = ExtResource("station")
+display_name = "Dados"
+atlas_cell = Vector2i(0, 2)
+outline = PackedVector2Array(938,584, 941,566, 953,554, 971,545, 999,538, 1021,534, 1080,532, 1091,538, 1103,548, 1329,547, 1342,535, 1357,528, 1420,528, 1469,536, 1497,545, 1523,558, 1536,578, 1541,602, 1558,644, 1574,650, 1582,660, 1583,673, 1576,691, 1573,725, 1565,742, 1545,753, 1538,797, 1523,834, 1472,839, 1442,830, 1376,828, 1137,828, 1106,827, 1078,842, 1032,843, 999,834, 982,817, 972,774, 960,747, 949,730, 942,683, 935,667, 938,653)
+plaque_position = Vector2(1258, 782)
+
+[node name="TableView" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Header" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.089, 0.055, 0.075, 1)
+
+[node name="Rule" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+mouse_filter = 2
+color = Color(0.64, 0.48, 0.32, 1)
+
+[node name="Heading" type="Label" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_fonts/font = SubResource("HeadingFont")
+theme_override_font_sizes/font_size = 35
+theme_override_colors/font_color = Color(1, 0.932, 0.821, 1)
+text = "Sala del casino"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -21.0
+offset_right = 200.0
+offset_bottom = 21.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.98, 0.91, 0.82, 1)
+theme_override_styles/normal = SubResource("BackNormal")
+theme_override_styles/hover = SubResource("BackHover")
+theme_override_styles/pressed = SubResource("BackHover")
+text = "‹  Elegir destino"
+
+[node name="Wallet" type="HBoxContainer" parent="Header"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -226.0
+offset_top = -19.0
+offset_right = -32.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Coin" type="Control" parent="Header/Wallet"]
+custom_minimum_size = Vector2(22, 22)
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("icon")
+icon = 3
+tint = Color(1, 0.789, 0.369, 1)
+
+[node name="Balance" type="Label" parent="Header/Wallet"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("mono")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 0.845, 0.56, 1)
+text = "0"
+
+[node name="Currency" type="Label" parent="Header/Wallet"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.86, 0.78, 0.70, 1)
+text = "monedas"

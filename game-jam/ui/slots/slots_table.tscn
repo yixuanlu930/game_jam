@@ -1,0 +1,370 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/slots/slots_table.gd" id="table"]
+[ext_resource type="Script" path="res://ui/slots/cabinet.gd" id="cabinet"]
+[ext_resource type="Script" path="res://ui/slots/slot_reel.gd" id="reel"]
+[ext_resource type="Script" path="res://ui/slots/payline_overlay.gd" id="overlay"]
+[ext_resource type="Theme" path="res://ui/slots/slots_theme.tres" id="theme"]
+[ext_resource type="AudioStream" path="res://audio/roulette_tick.wav" id="clack"]
+[ext_resource type="AudioStream" path="res://audio/slots_chime.wav" id="chime"]
+
+[sub_resource type="StyleBoxEmpty" id="Invisible"]
+
+[sub_resource type="ButtonGroup" id="GuideTabs"]
+resource_local_to_scene = true
+
+[node name="SlotsTable" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("table")
+
+[node name="Cabinet" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("cabinet")
+
+[node name="Stage" type="Control" parent="Cabinet"]
+offset_right = 1180.0
+offset_bottom = 612.0
+mouse_filter = 2
+
+[node name="Marquee" type="Label" parent="Cabinet/Stage"]
+offset_left = 190.0
+offset_top = 34.0
+offset_right = 576.0
+offset_bottom = 102.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_colors/font_shadow_color = Color(0.16, 0.07, 0.12, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 46
+text = "Triple Siete"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reel1" type="Control" parent="Cabinet/Stage"]
+offset_left = 86.0
+offset_top = 128.0
+offset_right = 157.0
+offset_bottom = 503.0
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("reel")
+
+[node name="Reel2" type="Control" parent="Cabinet/Stage"]
+offset_left = 161.0
+offset_top = 128.0
+offset_right = 232.0
+offset_bottom = 503.0
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("reel")
+
+[node name="Reel3" type="Control" parent="Cabinet/Stage"]
+offset_left = 236.0
+offset_top = 128.0
+offset_right = 307.0
+offset_bottom = 503.0
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("reel")
+
+[node name="Reel4" type="Control" parent="Cabinet/Stage"]
+offset_left = 311.0
+offset_top = 128.0
+offset_right = 382.0
+offset_bottom = 503.0
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("reel")
+
+[node name="Reel5" type="Control" parent="Cabinet/Stage"]
+offset_left = 386.0
+offset_top = 128.0
+offset_right = 457.0
+offset_bottom = 503.0
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("reel")
+
+[node name="PaylineOverlay" type="Control" parent="Cabinet/Stage"]
+offset_left = 84.0
+offset_top = 128.0
+offset_right = 459.0
+offset_bottom = 503.0
+unique_name_in_owner = true
+mouse_filter = 2
+script = ExtResource("overlay")
+
+[node name="WagerCaption" type="Label" parent="Cabinet/Stage"]
+offset_left = 487.0
+offset_top = 148.0
+offset_right = 675.0
+offset_bottom = 182.0
+theme_type_variation = &"Small"
+text = "Apuesta"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BetDown" type="Button" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 487.0
+offset_top = 187.0
+offset_right = 529.0
+offset_bottom = 240.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "−"
+tooltip_text = "Bajar la apuesta"
+accessibility_name = "Bajar la apuesta"
+
+[node name="BetValue" type="Label" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 536.0
+offset_top = 187.0
+offset_right = 626.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BetUp" type="Button" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 633.0
+offset_top = 187.0
+offset_right = 675.0
+offset_bottom = 240.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "+"
+tooltip_text = "Subir la apuesta"
+accessibility_name = "Subir la apuesta"
+
+[node name="PayoutCaption" type="Label" parent="Cabinet/Stage"]
+offset_left = 487.0
+offset_top = 257.0
+offset_right = 675.0
+offset_bottom = 290.0
+theme_type_variation = &"Small"
+text = "Premio cobrado"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Paid" type="Label" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 489.0
+offset_top = 292.0
+offset_right = 673.0
+offset_bottom = 348.0
+mouse_filter = 2
+theme_type_variation = &"Display"
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spin" type="Button" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 487.0
+offset_top = 383.0
+offset_right = 675.0
+offset_bottom = 470.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SpinButton"
+text = "Girar"
+tooltip_text = "Girar con la apuesta elegida"
+
+[node name="LeverButton" type="Button" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 726.0
+offset_top = 181.0
+offset_right = 781.0
+offset_bottom = 338.0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("Invisible")
+theme_override_styles/hover = SubResource("Invisible")
+theme_override_styles/pressed = SubResource("Invisible")
+theme_override_styles/disabled = SubResource("Invisible")
+theme_override_styles/focus = SubResource("Invisible")
+tooltip_text = "Girar con la apuesta elegida"
+accessibility_name = "Accionar la palanca"
+
+[node name="Result" type="Label" parent="Cabinet/Stage"]
+unique_name_in_owner = true
+offset_left = 136.0
+offset_top = 516.0
+offset_right = 632.0
+offset_bottom = 562.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = -2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PrevWin" type="Button" parent="Cabinet/Stage"]
+offset_left = 92.0
+offset_top = 520.0
+offset_right = 130.0
+offset_bottom = 558.0
+unique_name_in_owner = true
+visible = false
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 23
+text = "‹"
+tooltip_text = "Línea premiada anterior"
+accessibility_name = "Línea premiada anterior"
+
+[node name="NextWin" type="Button" parent="Cabinet/Stage"]
+offset_left = 638.0
+offset_top = 520.0
+offset_right = 676.0
+offset_bottom = 558.0
+unique_name_in_owner = true
+visible = false
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 23
+text = "›"
+tooltip_text = "Línea premiada siguiente"
+accessibility_name = "Línea premiada siguiente"
+
+[node name="ShowPayouts" type="Button" parent="Cabinet/Stage"]
+offset_left = 820.0
+offset_top = 66.0
+offset_right = 968.0
+offset_bottom = 107.0
+unique_name_in_owner = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"GuideTab"
+toggle_mode = true
+button_group = SubResource("GuideTabs")
+button_pressed = true
+text = "Premios"
+
+[node name="ShowLines" type="Button" parent="Cabinet/Stage"]
+offset_left = 976.0
+offset_top = 66.0
+offset_right = 1128.0
+offset_bottom = 107.0
+unique_name_in_owner = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"GuideTab"
+toggle_mode = true
+button_group = SubResource("GuideTabs")
+text = "Líneas"
+
+[node name="PayoutView" type="Control" parent="Cabinet/Stage"]
+offset_left = 818.0
+offset_top = 124.0
+offset_right = 1126.0
+offset_bottom = 446.0
+unique_name_in_owner = true
+mouse_filter = 2
+
+[node name="SymbolCaption" type="Label" parent="Cabinet/Stage/PayoutView"]
+offset_left = 8.0
+offset_top = 0.0
+offset_right = 157.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+text = "Figura"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ThreeCaption" type="Label" parent="Cabinet/Stage/PayoutView"]
+offset_left = 157.0
+offset_top = 0.0
+offset_right = 206.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+text = "3"
+accessibility_name = "Tres figuras iguales"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FourCaption" type="Label" parent="Cabinet/Stage/PayoutView"]
+offset_left = 206.0
+offset_top = 0.0
+offset_right = 255.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+text = "4"
+accessibility_name = "Cuatro figuras iguales"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FiveCaption" type="Label" parent="Cabinet/Stage/PayoutView"]
+offset_left = 255.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+text = "5"
+accessibility_name = "Cinco figuras iguales"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="Paytable" type="VBoxContainer" parent="Cabinet/Stage/PayoutView"]
+offset_left = 0.0
+offset_top = 31.0
+offset_right = 308.0
+offset_bottom = 315.0
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="LinesView" type="Control" parent="Cabinet/Stage"]
+offset_left = 818.0
+offset_top = 124.0
+offset_right = 1126.0
+offset_bottom = 455.0
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+
+[node name="LineList" type="GridContainer" parent="Cabinet/Stage/LinesView"]
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 308.0
+offset_bottom = 329.0
+unique_name_in_owner = true
+mouse_filter = 2
+columns = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="PaylineRule" type="Label" parent="Cabinet/Stage"]
+offset_left = 818.0
+offset_top = 467.0
+offset_right = 1128.0
+offset_bottom = 563.0
+mouse_filter = 2
+theme_type_variation = &"Small"
+text = "Alinea 3, 4 o 5 figuras iguales desde la izquierda. Juegas las 11 líneas. Los premios incluyen la apuesta y se suman."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Clack" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("clack")
+volume_db = -11.0
+
+[node name="WinChime" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("chime")
+volume_db = -10.0

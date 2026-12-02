@@ -1,0 +1,148 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="SystemFont" id="Body"]
+font_names = PackedStringArray("Segoe UI", "Noto Sans", "sans-serif")
+
+[sub_resource type="SystemFont" id="Display"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="Key"]
+bg_color = Color(0.32, 0.17, 0.22, 1)
+border_color = Color(0.75, 0.58, 0.38, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="KeyHover"]
+bg_color = Color(0.46, 0.23, 0.31, 1)
+border_color = Color(0.97, 0.80, 0.51, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="KeyDown"]
+bg_color = Color(0.24, 0.13, 0.17, 1)
+border_color = Color(0.78, 0.63, 0.43, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+bg_color = Color(0.90, 0.71, 0.44, 1)
+border_color = Color(0.60, 0.39, 0.23, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 4
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+shadow_color = Color(0.10, 0.07, 0.09, 0.75)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="GoldHover"]
+bg_color = Color(0.98, 0.83, 0.55, 1)
+border_color = Color(0.77, 0.53, 0.30, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 4
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="GoldDown"]
+bg_color = Color(0.80, 0.60, 0.35, 1)
+border_color = Color(0.59, 0.39, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="Disabled"]
+bg_color = Color(0.24, 0.19, 0.23, 1)
+border_color = Color(0.38, 0.29, 0.31, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+draw_center = false
+border_color = Color(1.0, 0.95, 0.78, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[resource]
+default_font = SubResource("Body")
+default_font_size = 18
+Label/colors/font_color = Color(0.96, 0.90, 0.79, 1)
+Display/base_type = &"Label"
+Display/fonts/font = SubResource("Display")
+Display/colors/font_color = Color(0.99, 0.89, 0.69, 1)
+Small/base_type = &"Label"
+Small/font_sizes/font_size = 16
+Small/colors/font_color = Color(0.89, 0.81, 0.66, 1)
+Button/styles/normal = SubResource("Key")
+Button/styles/hover = SubResource("KeyHover")
+Button/styles/pressed = SubResource("KeyDown")
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+Button/colors/font_color = Color(0.98, 0.89, 0.70, 1)
+Button/colors/font_hover_color = Color(1.0, 0.94, 0.80, 1)
+Button/colors/font_pressed_color = Color(1.0, 0.94, 0.80, 1)
+Button/colors/font_focus_color = Color(1.0, 0.94, 0.80, 1)
+Button/colors/font_disabled_color = Color(0.62, 0.54, 0.53, 1)
+SpinButton/base_type = &"Button"
+SpinButton/styles/normal = SubResource("Gold")
+SpinButton/styles/hover = SubResource("GoldHover")
+SpinButton/styles/pressed = SubResource("GoldDown")
+SpinButton/fonts/font = SubResource("Display")
+SpinButton/font_sizes/font_size = 30
+SpinButton/colors/font_color = Color(0.19, 0.13, 0.13, 1)
+SpinButton/colors/font_hover_color = Color(0.17, 0.11, 0.11, 1)
+SpinButton/colors/font_focus_color = Color(0.17, 0.11, 0.11, 1)
+SpinButton/colors/font_pressed_color = Color(0.17, 0.11, 0.11, 1)
+GuideTab/base_type = &"Button"
+GuideTab/styles/pressed = SubResource("Gold")
+GuideTab/styles/hover_pressed = SubResource("GoldHover")
+GuideTab/font_sizes/font_size = 18
+GuideTab/colors/font_pressed_color = Color(0.17, 0.11, 0.11, 1)
+GuideTab/colors/font_hover_pressed_color = Color(0.17, 0.11, 0.11, 1)

@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://b0m5n0l1wpvs"]
+
+[ext_resource type="Texture2D" path="res://art/cafe-at-blue-hour.png" id="1_cafe_photo"]
+[ext_resource type="Script" path="res://ui/main_menu.gd" id="1_nlkkf"]
+
+[sub_resource type="SystemFont" id="SystemFont_title"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+bg_color = Color(0.065, 0.033, 0.092, 0.96)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.55, 0.39, 0.65)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_left = 26
+corner_radius_bottom_right = 26
+shadow_color = Color(0.025, 0.014, 0.042, 0.7)
+shadow_size = 16
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nxgrj"]
+font = SubResource("SystemFont_title")
+font_size = 55
+font_color = Color(1, 0.9529412, 0.9098039, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sg2aa"]
+font_color = Color(0.84705883, 0.72156864, 0.8039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="PrimaryButton"]
+bg_color = Color(0.658824, 0.239216, 0.392157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+
+[sub_resource type="StyleBoxFlat" id="SecondaryButton"]
+bg_color = Color(0.207843, 0.149020, 0.247059, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="SecondaryButtonHover"]
+bg_color = Color(0.278431, 0.200000, 0.309804, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="MainMenu" type="Control" unique_id=2117574722]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nlkkf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1234325284]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12941177, 0.09411765, 0.1764706, 1)
+
+[node name="CafePhoto" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+texture = ExtResource("1_cafe_photo")
+
+[node name="Cartel" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_right = 192.0
+offset_top = -234.0
+offset_bottom = 234.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=638666018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1231702929]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=798064731]
+layout_mode = 2
+text = "Primera Cita"
+label_settings = SubResource("LabelSettings_nxgrj")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1508497161]
+layout_mode = 2
+text = "¿A quién quieres conocer?"
+label_settings = SubResource("LabelSettings_sg2aa")
+horizontal_alignment = 1
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=407714203]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_styles/normal = SubResource("PrimaryButton")
+text = "Nueva partida"
+
+[node name="Continuar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=656533169]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("SecondaryButton")
+theme_override_styles/hover = SubResource("SecondaryButtonHover")
+disabled = true
+text = "Continuar"
+
+[node name="Destinations" type="Button" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("SecondaryButton")
+theme_override_styles/hover = SubResource("SecondaryButtonHover")
+text = "Cambiar de lugar"
+
+[node name="Ajuste" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1102777113]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("SecondaryButton")
+theme_override_styles/hover = SubResource("SecondaryButtonHover")
+text = "Ajustes"
+
+[node name="Salir" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1953835207]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("SecondaryButton")
+theme_override_styles/hover = SubResource("SecondaryButtonHover")
+text = "Salir"
+
+[node name="HowToPlay" type="Button" parent="CenterContainer/VBoxContainer" unique_id=86081055]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 44)
+theme_override_styles/normal = SubResource("SecondaryButton")
+theme_override_styles/hover = SubResource("SecondaryButtonHover")
+text = "Cómo jugar"
+
+[node name="HowToPlayDialog" type="AcceptDialog" parent="." unique_id=1622936109]
+title = "Cómo jugar"
+min_size = Vector2i(640, 0)
+exclusive = true
+ok_button_text = "Volver"
+dialog_autowrap = true
+dialog_text = "Empiezas con 100 monedas. Elige entre la cafetería y el casino.
+
+En la ruleta, la rueda gira al entrar. Tienes 20 segundos para apostar. La bola se detiene a los 30 segundos y tienes 10 segundos para ver los premios antes de la siguiente tirada.
+
+En el blackjack, elige una apuesta y pulsa Repartir. En tu turno, usa los botones de la mesa. Ganas si superas al crupier sin pasar de 21 o si él se pasa y tú sigues en juego.
+
+En el póker juegas contra cuatro rivales. Abre Reglas en la mesa para ver las manos de mayor a menor, con ejemplos y desempates.
+
+En las tragaperras hay cinco filas y cinco rodillos. Cada apuesta cubre once líneas. Pulsa Girar o acciona la palanca. Cobra al enlazar tres, cuatro o cinco figuras iguales desde la izquierda.
+
+En Dados, elige Pase o No pase y pulsa Lanzar dados. La mesa indica qué suma necesitas y el botón Reglas explica cada apuesta.
+
+En la cafetería, Intro avanza y las teclas del 1 al 4 eligen una respuesta. Pulsa C cuando aparezca el camarero o Mayús para rechazar la cita.
+
+Durante la cita, Esc abre el menú. Si estás con el camarero, Esc cierra primero la carta. «Cambiar de lugar» conserva la cita y el saldo."
+
+[node name="SettingsDialog" type="AcceptDialog" parent="."]
+title = "Ajustes"
+exclusive = true
+ok_button_text = "Volver"
+
+[node name="MuteAudio" type="CheckButton" parent="SettingsDialog"]
+unique_name_in_owner = true
+text = "Silenciar sonido"

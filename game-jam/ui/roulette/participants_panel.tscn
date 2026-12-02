@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/roulette/participants_panel.gd" id="panel"]
+[ext_resource type="Font" path="res://ui/mono.tres" id="mono"]
+
+[sub_resource type="StyleBoxFlat" id="SeatFrame"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.045, 0.116, 0.105, 1)
+border_width_left = 3
+border_color = Color(0.82, 0.32, 0.33, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[node name="Participants" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 5
+script = ExtResource("panel")
+
+[node name="Heading" type="Label" parent="."]
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1.0, 0.94, 0.82, 1)
+text = "Participantes"
+
+[node name="Seats" type="HBoxContainer" parent="."]
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Card" type="PanelContainer" parent="Seats"]
+visible = false
+custom_minimum_size = Vector2(192, 0)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SeatFrame")
+
+[node name="Content" type="VBoxContainer" parent="Seats/Card"]
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Head" type="HBoxContainer" parent="Seats/Card/Content"]
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PortraitSlot" type="Control" parent="Seats/Card/Content/Head"]
+custom_minimum_size = Vector2(44, 44)
+mouse_filter = 2
+clip_contents = true
+
+[node name="Portrait" type="TextureRect" parent="Seats/Card/Content/Head/PortraitSlot"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Identity" type="VBoxContainer" parent="Seats/Card/Content/Head"]
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Number" type="Label" parent="Seats/Card/Content/Head/Identity"]
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1.0, 0.95, 0.85, 1)
+
+[node name="Role" type="Label" parent="Seats/Card/Content/Head/Identity"]
+theme_override_font_sizes/font_size = 14
+
+[node name="Wager" type="HBoxContainer" parent="Seats/Card/Content"]
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Seats/Card/Content/Wager"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.83, 0.86, 0.79, 1)
+text = "Apostado"
+
+[node name="Amount" type="Label" parent="Seats/Card/Content/Wager"]
+theme_override_fonts/font = ExtResource("mono")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="Prize" type="HBoxContainer" parent="Seats/Card/Content"]
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Seats/Card/Content/Prize"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.83, 0.86, 0.79, 1)
+text = "Premio"
+
+[node name="Amount" type="Label" parent="Seats/Card/Content/Prize"]
+theme_override_fonts/font = ExtResource("mono")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1.0, 0.86, 0.64, 1)
+horizontal_alignment = 2
